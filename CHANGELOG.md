@@ -1,3 +1,6 @@
+## 1.3.1
+**Fixed** compatibility with TheOneSmeagle 1.1.4+
+
 ## 1.3.0
 **Added**:
 - Dynamic wrapping for aspects in the crucible and infusion tab

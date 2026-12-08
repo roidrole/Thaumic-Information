@@ -22,7 +22,9 @@ public class ElementSuction extends AbstractElementAspect {
 
 		@Override
 		public IElement createElement(ByteBuf byteBuf) {
-			return new ElementSuction(Aspect.getAspect(NetworkTools.readString(byteBuf)), byteBuf.readInt());
+			String tag = NetworkTools.readString(byteBuf);
+			int amount = byteBuf.readInt();
+			return new ElementSuction(Aspect.getAspect(tag), amount);
 		}
 	}
 }

@@ -57,7 +57,8 @@ public abstract class AbstractElementAspect implements IElement {
 	@Override
 	public void toBytes(ByteBuf buf) {
 		if(aspect == null){
-			buf.writeInt(-1);
+			//Can't write -1 because TOS uses a varInt for string length, but TOP uses an int
+			NetworkTools.writeString(buf, null);
 		} else {
 			NetworkTools.writeString(buf, aspect.getTag());
 		}
